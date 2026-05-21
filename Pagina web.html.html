@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HogarTech</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:#f5f7fa;
+    color:#333;
+}
+
+/* MARQUESINA */
+
+marquee{
+    background:linear-gradient(90deg,#0f2027,#203a43,#2c5364);
+    color:white;
+    padding:10px;
+    font-size:16px;
+}
+
+/* MENÚ */
+
+nav{
+    background:white;
+    display:flex;
+    justify-content:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+nav a{
+    color:#333;
+    text-decoration:none;
+    padding:15px 20px;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#0a3d62;
+    border-bottom:3px solid #0a3d62;
+}
+
+/* CARRUSEL */
+
+#carrusel{
+    overflow:hidden;
+}
+
+#carrusel img{
+    width:100%;
+    height:430px;
+    object-fit:cover;
+}
+
+/* SECCIONES */
+
+section{
+    padding:50px;
+    display:none;
+}
+
+.active{
+    display:block;
+}
+
+/* TITULOS */
+
+h2{
+    text-align:center;
+    color:#0a3d62;
+    margin-bottom:20px;
+    font-size:32px;
+}
+
+/* TEXTOS */
+
+.info-texto{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
+    line-height:1.9;
+    font-size:17px;
+}
+
+/* PERFIL */
+
+.perfil{
+    display:block;
+    margin:30px auto;
+    width:180px;
+    height:180px;
+    object-fit:cover;
+    border-radius:50%;
+    border:5px solid #0a3d62;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* VIDEO */
+
+.video-container{
+    display:flex;
+    justify-content:center;
+    margin-top:40px;
+}
+
+video, iframe{
+    width:85%;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.3);
+    transition:0.4s;
+}
+
+iframe:hover{
+    transform:scale(1.02);
+}
+
+/* PRODUCTOS */
+
+.productos-container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.producto{
+    width:230px;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.4s;
+    text-align:center;
+}
+
+.producto:hover{
+    transform:translateY(-10px);
+}
+
+.producto img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    background:white;
+}
+
+.producto p{
+    margin:10px;
+}
+
+.precio{
+    color:#27ae60;
+    font-weight:bold;
+    font-size:18px;
+}
+
+/* BOTÓN */
+
+.btn{
+    display:inline-block;
+    margin-bottom:15px;
+    background:#0a3d62;
+    color:white;
+    padding:10px 18px;
+    border-radius:8px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#1e5799;
+}
+
+/* CLIENTES */
+
+.clientes{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:30px;
+    margin-top:40px;
+}
+
+.cliente-item{
+    text-align:center;
+}
+
+.clientes img{
+    width:180px;
+    height:100px;
+    object-fit:contain;
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.clientes img:hover{
+    transform:scale(1.08);
+}
+
+/* PROVEEDORES */
+
+.proveedores-container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:30px;
+    margin-top:40px;
+}
+
+.proveedor{
+    background:white;
+    width:250px;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.proveedor:hover{
+    transform:translateY(-10px);
+}
+
+.proveedor img{
+    width:120px;
+    height:120px;
+    object-fit:contain;
+    margin-bottom:15px;
+}
+
+.proveedor h3{
+    color:#0a3d62;
+    margin-bottom:10px;
+}
+
+.proveedor p{
+    font-size:15px;
+    line-height:1.6;
+}
+
+/* REDES */
+
+.redes{
+    text-align:center;
+    margin-top:40px;
+}
+
+.redes a{
+    width:60px;
+    height:60px;
+    line-height:60px;
+    text-align:center;
+    font-size:24px;
+    color:white;
+    background:#0a3d62;
+    margin:10px;
+    border-radius:50%;
+    display:inline-block;
+    transition:0.3s;
+}
+
+.redes a:hover{
+    transform:scale(1.2);
+    background:#1e5799;
+}
+
+/* MAPA */
+
+iframe{
+    border-radius:20px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#0f2027;
+    color:white;
+    text-align:center;
+    padding:25px;
+    margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MÚSICA -->
+
+<audio autoplay loop controls style="width:100%;">
+    <source src="C:\Users\diego\OneDrive\Escritorio\progra\.vscode\cancion.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MARQUESINA -->
+
+<marquee>
+Diego Alexander Marroquin Gomez - Carnet: 0901-26-16178
+</marquee>
+
+<!-- MENÚ -->
+
+<nav>
+
+    <a href="#" onclick="mostrar('quienes')">Quiénes Somos</a>
+
+    <a href="#" onclick="mostrar('productos')">Productos</a>
+
+    <a href="#" onclick="mostrar('proveedores')">Proveedores</a>
+
+    <a href="#" onclick="mostrar('clientes')">Clientes</a>
+
+    <a href="#" onclick="mostrar('contacto')">Contacto</a>
+
+</nav>
+
+<!-- CARRUSEL -->
+
+<div id="carrusel">
+
+    <img id="imgCarrusel"
+    src="https://images.unsplash.com/photo-1556911220-bff31c812dba?q=80&w=1200">
+
+</div>
+
+<!-- QUIÉNES SOMOS -->
+
+<section id="quienes" class="active">
+
+    <h2>Quiénes Somos</h2>
+
+    <p class="info-texto">
+        HogarTech es una empresa guatemalteca dedicada a la comercialización
+        de electrodomésticos modernos y eficientes para el hogar.
+    </p>
+
+    <br><br>
+
+    <h2>Misión</h2>
+
+    <p class="info-texto">
+        Nuestra misión es ofrecer a las familias guatemaltecas electrodomésticos
+        modernos y funcionales con excelente calidad.
+    </p>
+
+    <br><br>
+
+    <h2>Visión</h2>
+
+    <p class="info-texto">
+        Ser líderes en innovación tecnológica para el hogar en Guatemala.
+    </p>
+
+    <img src="C:\Users\diego\OneDrive\Escritorio\progra\imagenes\foto caratula.jpg"
+    class="perfil">
+
+    <div class="video-container">
+
+        <iframe
+        height="500"
+        src="https://www.youtube.com/embed/SnjAdCIG_Y8?autoplay=1&mute=1&loop=1&playlist=SnjAdCIG_Y8"
+        title="Video Promocional"
+        frameborder="0"
+        allowfullscreen>
+        </iframe>
+
+    </div>
+
+</section>
+
+<!-- PRODUCTOS -->
+
+<section id="productos">
+
+    <h2>Nuestros Productos</h2>
+
+    <div class="productos-container">
+
+        <div class="producto">
+
+            <img src="C:\Users\diego\OneDrive\Escritorio\progra\imagenes\refri.png">
+
+            <p>Refrigerador</p>
+
+            <p class="precio">Q3,500.00</p>
+
+            <a href="#" class="btn">Comprar</a>
+
+        </div>
+
+        <div class="producto">
+
+            <img src="C:\Users\diego\OneDrive\Escritorio\progra\imagenes\lavadora.jpg">
+
+            <p>Lavadora</p>
+
+            <p class="precio">Q2,800.00</p>
+
+            <a href="#" class="btn">Comprar</a>
+
+        </div>
+
+        <div class="producto">
+
+            <img src="C:\Users\diego\OneDrive\Escritorio\progra\imagenes\microondas.jpg">
+
+            <p>Microondas</p>
+
+            <p class="precio">Q900.00</p>
+
+            <a href="#" class="btn">Comprar</a>
+
+        </div>
+
+        <div class="producto">
+
+            <img src="C:\Users\diego\OneDrive\Escritorio\progra\imagenes\aspiradora.jpg">
+
+            <p>Aspiradora</p>
+
+            <p class="precio">Q2,199.00</p>
+
+            <a href="#" class="btn">Comprar</a>
+
+        </div>
+
+        <div class="producto">
+
+            <img src="C:\Users\diego\OneDrive\Escritorio\progra\imagenes\cafetera.jpg">
+
+            <p>Cafetera</p>
+
+            <p class="precio">Q1,250.00</p>
+
+            <a href="#" class="btn">Comprar</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROVEEDORES -->
+
+<section id="proveedores">
+
+    <h2>Nuestros Proveedores</h2>
+
+    <p class="info-texto">
+        Trabajamos con empresas reconocidas a nivel internacional para ofrecer productos modernos y de alta calidad.
+    </p>
+
+    <div class="proveedores-container">
+
+        <div class="proveedor">
+
+            <img src="C:\Users\diego\OneDrive\Escritorio\progra\imagenes\Samsung.png">
+
+            <h3>Samsung</h3>
+
+            <p>
+                Proveedor líder de electrodomésticos inteligentes y tecnología para el hogar.
+            </p>
+
+        </div>
+
+        <div class="proveedor">
+
+            <img src="C:\Users\diego\OneDrive\Escritorio\progra\imagenes\LG.png">
+
+            <h3>LG Electronics</h3>
+
+            <p>
+                Especialistas en refrigeradores, lavadoras y equipos innovadores.
+            </p>
+
+        </div>
+
+        <div class="proveedor">
+
+            <img src="C:\Users\diego\OneDrive\Escritorio\progra\imagenes\Whirpool.png">
+
+            <h3>Whirlpool</h3>
+
+            <p>
+                Empresa reconocida mundialmente por electrodomésticos de alta calidad.
+            </p>
+
+        </div>
+
+        <div class="proveedor">
+
+            <img src="C:\Users\diego\OneDrive\Escritorio\progra\imagenes\Black and decker.png">
+
+            <h3>Black & Decker</h3>
+
+            <p>
+                Distribuidor de cafeteras, aspiradoras y herramientas para el hogar.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CLIENTES -->
+
+<section id="clientes">
+
+    <h2>Nuestros Clientes</h2>
+
+    <p class="info-texto">
+        Negocios y empresas locales que confían en la calidad de HogarTech.
+    </p>
+
+    <div class="clientes">
+
+        <div class="cliente-item">
+
+            <img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png">
+
+            <p>ElectroHogar GT</p>
+
+        </div>
+
+        <div class="cliente-item">
+
+            <img src="https://cdn-icons-png.flaticon.com/512/3081/3081559.png">
+
+            <p>Comercial La Bendición</p>
+
+        </div>
+
+        <div class="cliente-item">
+
+            <img src="https://cdn-icons-png.flaticon.com/512/3659/3659898.png">
+
+            <p>TecniHogar Guatemala</p>
+
+        </div>
+
+        <div class="cliente-item">
+
+            <img src="https://cdn-icons-png.flaticon.com/512/2331/2331966.png">
+
+            <p>Distribuidora El Ahorro</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACTO -->
+
+<section id="contacto">
+
+    <h2>Contáctenos</h2>
+
+    <p class="info-texto">
+
+    📍 Dirección:
+    7a Avenida 12-45 Zona 1, Guatemala
+
+    <br><br>
+
+    📞 Teléfono:
+    +502 4587-9632
+
+    <br><br>
+
+    ✉️ Correo Electrónico:
+    hogartechgt@gmail.com
+
+    <br><br>
+
+    🕒 Horario de Atención:
+    Lunes a Sábado de 8:00 AM a 6:00 PM
+
+    </p>
+
+    <br><br>
+
+    <iframe
+    src="https://www.google.com/maps?q=7a+Avenida+12-45+Zona+1+Guatemala&output=embed"
+    width="100%"
+    height="350"
+    style="border:0;">
+    </iframe>
+
+    <!-- REDES -->
+
+    <div class="redes">
+
+        <h2>Síguenos</h2>
+
+        <a href="https://facebook.com" target="_blank">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+
+        <a href="https://instagram.com" target="_blank">
+            <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="https://youtube.com" target="_blank">
+            <i class="fab fa-youtube"></i>
+        </a>
+
+        <a href="https://tiktok.com" target="_blank">
+            <i class="fab fa-tiktok"></i>
+        </a>
+
+        <a href="https://wa.me/50212345678" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        "Conoceréis la verdad y la verdad os hará libres" - UMG
+    </p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function mostrar(seccion){
+
+    let secciones = document.querySelectorAll("section");
+
+    secciones.forEach(s => s.classList.remove("active"));
+
+    document.getElementById(seccion).classList.add("active");
+}
+
+/* CARRUSEL */
+
+let imagenes = [
+
+"https://images.unsplash.com/photo-1556911220-bff31c812dba?q=80&w=1200",
+
+"https://images.unsplash.com/photo-1586208958839-06c17cacdf08?q=80&w=1200",
+
+"https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=1200"
+
+];
+
+let i = 0;
+
+setInterval(() => {
+
+    i = (i + 1) % imagenes.length;
+
+    document.getElementById("imgCarrusel").src = imagenes[i];
+
+}, 3000);
+
+</script>
+
+</body>
+</html>
